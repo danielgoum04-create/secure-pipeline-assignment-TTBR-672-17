@@ -1,0 +1,7 @@
+rules:
+  - id: hardcoded-demo-password
+    languages:
+      - javascript
+    message: "Hardcoded password detected. Use secure environment-based configuration."
+    severity: ERROR
+    pattern: const password = "DemoPassword123!";

@@ -1,0 +1,28 @@
+# Secure CI/CD Pipeline - Security Gate Policy
+
+policy:
+  name: Secure CI/CD Security Policy
+  scanner: Trivy
+
+  severity_rules:
+    CRITICAL:
+      action: hard_fail
+      description: Block the pipeline when critical vulnerabilities are detected.
+
+    MEDIUM:
+      action: soft_gate
+      description: Generate a report without blocking the pipeline.
+
+    LOW:
+      action: soft_gate
+      description: Generate a report without blocking the pipeline.
+
+    HIGH:
+      action: existing_trivy_gate
+      description: Continue enforcing the existing HIGH severity scan.
+
+  exceptions:
+    - id: CVE-2023-26136
+      expires: "2027-01-18"
+      reason: Temporary documented exception for the coursework demonstration.
+      review_required: true
